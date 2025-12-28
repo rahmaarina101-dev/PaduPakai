@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaduPakai - Fashion Terbaik untuk Semua</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Tambahan CSS untuk produk yang bisa diklik */
+        .product-fullscreen {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .product-fullscreen:hover {
+            transform: scale(1.01);
+        }
+        
+        .product-card {
+            cursor: pointer;
+        }
+        
+        .product-actions button {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="LOGO.png" alt="Logo PaduPakai" class="logo-img">
+                <span>PaduPakai</span>
+            </a>
+            
+            <div class="nav-menu">
+                <a href="catalog.html" class="nav-link">Katalog</a>
+                <a href="mixmatch.html" class="nav-link">Mix & Match</a>
+            </div>
+            
+            <div class="nav-icons">
+                <a href="search.html" class="icon-link">
+                    <i class="fas fa-search"></i>
+                </a>
+                <a href="favorites.html" class="icon-link">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge" id="favorite-count">0</span>
+                </a>
+                <a href="cart.html" class="icon-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge" id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Selamat datang di PaduPakai</h1>
+            <p class="subtitle">Selamat belanja!</p>
+        </div>
+    </section>
+
+    <!-- Best Seller Products (FULLSCREEN) -->
+    <section class="fullscreen-products">
+        <!-- Produk 1 -->
+        <div class="product-fullscreen" onclick="goToProductDetail(1)">
+            <div class="product-bg" style="background-image: url('https://images.unsplash.com/photo-1544441893-675973e31985?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');"></div>
+            <div class="product-overlay">
+                <div class="product-info-left">
+                    <h2 class="product-title">Kaos Polo Premium</h2>
+                    <p class="product-description">
+                        Kaos polo dengan bahan katun premium, nyaman dipakai untuk berbagai aktivitas.
+                    </p>
+                    <div class="product-price-container">
+                        <span class="price-current">Rp189.000</span>
+                        <span class="price-original">Rp200.000</span>
+                    </div>
+                    <div class="product-promo">
+                        <i class="fas fa-clock"></i> Limited Offers 25 Des 2025 - 1 Jan 2026
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Produk 2 -->
+        <div class="product-fullscreen" onclick="goToProductDetail(2)">
+            <div class="product-bg" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');"></div>
+            <div class="product-overlay">
+                <div class="product-info-left">
+                    <h2 class="product-title">Dress Floral Wanita</h2>
+                    <p class="product-description">
+                        Dress dengan motif floral elegan, bahan premium yang nyaman dan stylish.
+                    </p>
+                    <div class="product-price-container">
+                        <span class="price-current">Rp349.000</span>
+                        <span class="price-original">Rp399.000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Produk 3 -->
+        <div class="product-fullscreen" onclick="goToProductDetail(3)">
+            <div class="product-bg" style="background-image: url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');"></div>
+            <div class="product-overlay">
+                <div class="product-info-left">
+                    <h2 class="product-title">Kemeja Denim Pria</h2>
+                    <p class="product-description">
+                        Kemeja denim dengan cutting modern, cocok untuk tampilan kasual sehari-hari.
+                    </p>
+                    <div class="product-price-container">
+                        <span class="price-current">Rp279.000</span>
+                        <span class="price-original">Rp299.000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Seller Grid Section -->
+    <section class="best-seller" style="max-width: 1200px; margin: 4rem auto; padding: 0 2rem;">
+        <h2 style="text-align: center; margin-bottom: 2rem; color: #333; font-size: 2.2rem;">
+            🔥 Best Seller
+        </h2>
+        <div class="products-grid" id="best-seller-products">
+            <!-- Produk akan di-load via JavaScript -->
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 PaduPakai. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // ========== DATA PRODUK BEST SELLER ==========
+        window.bestSellerProducts = [
+            {
+                id: 1,
+                name: "Kaos Polo Premium",
+                price: 189000,
+                category: "pria",
+                description: "Kaos polo dengan bahan katun premium, nyaman dipakai untuk berbagai aktivitas.",
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                size: ["S", "M", "L", "XL"],
+                color: ["Putih", "Hitam", "Navy"],
+                stock: 15,
+                bestSeller: true
+            },
+            {
+                id: 2,
+                name: "Dress Floral Wanita",
+                price: 349000,
+                category: "wanita",
+                description: "Dress floral dengan potongan modern, cocok untuk acara santai maupun formal.",
+                image: "https://images.unsplash.com/photo-1567095761054-7a02e69e5c43?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                size: ["S", "M", "L"],
+                color: ["Merah", "Pink", "Putih"],
+                stock: 8,
+                bestSeller: true
+            },
+            {
+                id: 3,
+                name: "Kemeja Denim Pria",
+                price: 279000,
+                category: "pria",
+                description: "Kemeja denim dengan cutting modern, cocok untuk tampilan kasual sehari-hari.",
+                image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                size: ["M", "L", "XL"],
+                color: ["Biru", "Hitam"],
+                stock: 12,
+                bestSeller: true
+            },
+            {
+                id: 36,
+                name: "Kemeja Flanel",
+                price: 109000,
+                category: "pria",
+                description: "Kemeja Flanel nyaman untuk sehari-hari",
+                image: "images/products/pria-05.jpg",
+                size: ["M", "L", "XL"],
+                color: ["Merah", "Biru"],
+                stock: 10,
+                bestSeller: true
+            }
+        ];
+        
+        // ========== FUNGSI UTAMA ==========
+        
+        // Update counter
+        function updateCounters() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+                
+                document.querySelectorAll('#cart-count').forEach(el => {
+                    el.textContent = cart.length;
+                });
+                
+                document.querySelectorAll('#favorite-count').forEach(el => {
+                    el.textContent = favorites.length;
+                });
+                
+            } catch (error) {
+                console.error('Error updating counters:', error);
+            }
+        }
+        
+        // Fungsi untuk ke halaman detail produk
+        function goToProductDetail(productId) {
+            console.log('Pergi ke detail produk ID:', productId);
+            window.location.href = `product-detail.html?id=${productId}`;
+        }
+        
+        // Render Best Seller Products
+        function renderBestSeller() {
+            const container = document.getElementById('best-seller-products');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            window.bestSellerProducts.forEach(product => {
+                const productCard = `
+                    <div class="product-card" onclick="goToProductDetail(${product.id})">
+                        <img src="${product.image}" 
+                             alt="${product.name}" 
+                             class="product-img"
+                             onerror="this.src='https://via.placeholder.com/400x500/eee/666?text=Produk'">
+                        <div class="product-info">
+                            <h3 class="product-name">${product.name}</h3>
+                            <p class="product-price">Rp ${product.price.toLocaleString()}</p>
+                            <div class="product-actions">
+                                <button class="btn-action btn-like" onclick="event.stopPropagation(); addToFavorite(${product.id})">
+                                    <i class="fas fa-heart"></i> Suka
+                                </button>
+                                <button class="btn-action btn-cart" onclick="event.stopPropagation(); addToCart(${product.id})">
+                                    <i class="fas fa-shopping-cart"></i> Keranjang
+                                </button>
+                                <button class="btn-action btn-buy" onclick="event.stopPropagation(); buyNow(${product.id})">
+                                    Beli
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += productCard;
+            });
+        }
+        
+        // Fungsi tambah ke favorit
+        function addToFavorite(productId) {
+            const product = window.bestSellerProducts.find(p => p.id === productId);
+            if (!product) {
+                showNotification('Produk tidak ditemukan!', 'error');
+                return;
+            }
+            
+            let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+            const existingIndex = favorites.findIndex(item => item.id === productId);
+            
+            if (existingIndex === -1) {
+                const favoriteProduct = {
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    category: product.category || 'uncategorized',
+                    image: product.image || 'https://via.placeholder.com/400x500/eee/666?text=Produk',
+                    description: product.description || 'Produk berkualitas dari PaduPakai',
+                    size: product.size || ['M'],
+                    color: product.color || ['Default'],
+                    stock: product.stock || 10
+                };
+                
+                favorites.push(favoriteProduct);
+                localStorage.setItem('favorites', JSON.stringify(favorites));
+                updateCounters();
+                showNotification(`"${product.name}" ditambahkan ke favorit!`, 'success');
+                
+            } else {
+                favorites.splice(existingIndex, 1);
+                localStorage.setItem('favorites', JSON.stringify(favorites));
+                updateCounters();
+                showNotification(`"${product.name}" dihapus dari favorit`, 'info');
+            }
+        }
+        
+        // Fungsi tambah ke keranjang
+        function addToCart(productId) {
+            const product = window.bestSellerProducts.find(p => p.id === productId);
+            if (!product) {
+                showNotification('Produk tidak ditemukan!', 'error');
+                return;
+            }
+            
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1,
+                    selectedSize: product.size ? product.size[0] : 'M',
+                    selectedColor: product.color ? product.color[0] : 'Default'
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCounters();
+            showNotification(`"${product.name}" ditambahkan ke keranjang!`, 'success');
+        }
+        
+        // Fungsi beli sekarang
+        function buyNow(productId) {
+            addToCart(productId);
+            window.location.href = 'checkout.html';
+        }
+        
+        // Fungsi show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${type === 'success' ? '#2ecc71' : type === 'error' ? '#e74c3c' : '#3498db'};
+                color: white;
+                border-radius: 5px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            let icon = 'info-circle';
+            if (type === 'success') icon = 'check-circle';
+            if (type === 'error') icon = 'exclamation-circle';
+            
+            notification.innerHTML = `<i class="fas fa-${icon}"></i> ${message}`;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // Tambah CSS untuk notification jika belum ada
+        if (!document.querySelector('#notification-styles')) {
+            const style = document.createElement('style');
+            style.id = 'notification-styles';
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // ========== INISIALISASI ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Index page loaded');
+            updateCounters();
+            renderBestSeller();
+            
+            // Debug: tampilkan data produk
+            console.log('bestSellerProducts loaded:', window.bestSellerProducts);
+        });
+    </script>
+</body>
+</html>
